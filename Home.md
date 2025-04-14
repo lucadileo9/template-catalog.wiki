@@ -57,9 +57,9 @@ Di seguito trovi un elenco delle principali sezioni della documentazione. Clicca
    - Architettura dei componenti (Atomi, Molecole, Organismi).
    - Componenti globali vs. locali.
 
-8. [Personalizzazione e Scalabilità](Personalizzazione-e-Scalabilita)
-   - Aggiunta di nuovi template.
-   - Personalizzazione di un template esistente.
+8. [Che cos'è ShadCN?](Che cos'è ShadCN?)
+   - Breve spiegazione di cosa sia ShadCN.
+   - Breve spiegazione del perché abbiamo deciso di usarlo.
 
 9. [Path Alias](Path-Alias)
    - Descrizione degli alias definiti nel progetto.
