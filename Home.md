@@ -57,7 +57,7 @@ Di seguito trovi un elenco delle principali sezioni della documentazione. Clicca
    - Architettura dei componenti (Atomi, Molecole, Organismi).
    - Componenti globali vs. locali.
 
-8. [Che cos'è ShadCN?](Che cos'è ShadCN?)
+8. [Che cos'è ShadCN?](Che-cos'è-ShadCN?)
    - Breve spiegazione di cosa sia ShadCN.
    - Breve spiegazione del perché abbiamo deciso di usarlo.
 
