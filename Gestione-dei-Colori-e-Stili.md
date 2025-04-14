@@ -49,7 +49,7 @@ N.B.: I colori delle variabili CSS sono uguali a quelli definiti in `config.js` 
 ## **2. Integrazione con Tailwind CSS**
 Tailwind CSS è configurato per utilizzare le variabili CSS definite nei template. Questo permette di usare i colori dinamici direttamente nelle classi Tailwind.
 
-#### **Configurazione in `tailwind.config.js`**
+### **Configurazione in `tailwind.config.js`**
 Il file `tailwind.config.js` contiene una configurazione speciale per i colori principali (`primary`, `secondary`, `tertiary`), che tiene conto delle variabili CSS definite nei template:
 
 ```javascript
