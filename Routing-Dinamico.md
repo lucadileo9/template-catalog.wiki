@@ -1,13 +1,13 @@
 Il sistema di routing dinamico è uno dei pilastri del progetto. Ecco come funziona:
 
-### Descrizione Generale
+## Descrizione Generale
 Il file `TemplatePage` è un componente Next.js che gestisce il caricamento dinamico di template specifici basati sul percorso (`slug`) fornito dall'URL. Questo approccio permette di organizzare e gestire diverse pagine e layout in modo modulare, caricando solo i componenti necessari per un determinato template.
 
 Il codice verifica l'esistenza del template richiesto, carica dinamicamente il layout e la pagina corrispondente, e gestisce eventuali errori mostrando una pagina 404 nel caso in cui il template non sia disponibile.
 
 ---
 
-### Funzionamento della Cartella `[...slug]`
+## Funzionamento della Cartella `[...slug]`
 La cartella `[...slug]` utilizza una **route dinamica** di Next.js, nota come **"catch-all route"**. Questo tipo di route consente di catturare tutti i segmenti dell'URL dopo un certo punto e renderli disponibili come array (`slug`) all'interno dei parametri della pagina.
 
 Ad esempio:
@@ -18,7 +18,7 @@ Tutti i segmenti dell'URL vengono passati come array al parametro `slug`, permet
 
 ---
 
-#### Logica Principale
+### Logica Principale
 
 1. **Estrazione del Nome del Template**:
    - Il primo elemento di `slug` è considerato il nome del template (`templateName`).
@@ -36,21 +36,21 @@ Tutti i segmenti dell'URL vengono passati come array al parametro `slug`, permet
 
 ---
 
-#### Output
+### Output
 Il componente restituisce il layout del template (`TemplateLayout`) che avvolge il componente della pagina (`TemplateApp`). Durante il caricamento, vengono mostrati messaggi di caricamento (`<p>Caricamento...</p>`).
 
 ---
 
-### Esempi di Utilizzo
+## Esempi di Utilizzo
 
-#### URL: `/pizzeria`
+### URL: `/pizzeria`
 - **`templateName`**: `"pizzeria"`
 - **`subPath`**: `[]`
 - Carica:
   - Layout: `../../templates/pizzeria-template/app/layout`
   - Pagina: `../../templates/pizzeria-template/app/page`
 
-#### URL: `/pizzeria/menu/1/edit`
+### URL: `/pizzeria/menu/1/edit`
 - **`templateName`**: `"pizzeria"`
 - **`subPath`**: `["menu", "1", "edit"]`
 - Carica:
