@@ -1,4 +1,3 @@
-# **Architettura del Progetto**
 
 ## **Panoramica**
 
