@@ -170,5 +170,60 @@ Perché tutto funzioni, devi importare tutti i temi nel file `globals.css` princ
 
 In questo modo, Tailwind li legge durante il build e genera le utility in base alle variabili definite nei vari layout.
 
+Ahahahaha, hai perfettamente ragione! 👌  
+E infatti **il tuo esempio è corretto** e anzi: è un **modo più realistico e utile** per spiegare come usare le variabili HSL fuori dalle utility Tailwind.
+
+Faccio subito una revisione pulita e chiara delle due sezioni che hai chiesto, usando l’esempio del **gradiente viola personalizzato con `--viola-chiaro` e `--viola-scuro`**, senza fare robe strane.
+
+---
+
+# 🖌️ Utilizzo delle variabili fuori dalle utility Tailwind
+
+Tailwind genera classi stile `bg-primary`, `text-secondary`, ecc., solo se hai definito quelle variabili nel `tailwind.config.js`. Fuori da quel sistema, non puoi usarle direttamente come `bg-[var(--primary)]`.
+
+Tuttavia, puoi tranquillamente usare queste variabili **in JSX inline style** o in file CSS custom, specie per casi avanzati come gradienti, shadow o animazioni complesse.
+
+## 🪄 Esempio: gradiente viola fatto a mano con HSL
+
+Immagina di voler creare un componente con uno sfondo a **gradiente tra viola chiaro e viola scuro**.
+
+### ✅ Variabili definite nel tema 
+
+```css
+.template-evento:root {
+  --viola-chiaro: 240 100% 80%;     /* Viola chiaro */
+  --viola-scuro: 240 100% 20%;     /* Viola scuro */
+}
+```
+
+### 🧱 Usa il gradiente in JSX con `style`
+
+```tsx
+export default function GradientBox() {
+  return (
+    <div style={{
+      backgroundImage: 'linear-gradient(to bottom, hsl(var(--viola-chiaro)), hsl(var(--viola-scuro)))',
+      padding: '2rem',
+      color: 'white',
+      borderRadius: '0.5rem'
+    }}>
+      Questo è un box con gradiente viola personalizzato.
+    </div>
+  )
+}
+```
+
+Così, il gradiente funziona **indipendentemente da Tailwind**, e **rispetta i valori definiti nel tema**.
+
+---
+
+## ⚠️ Limitazioni da tenere a mente
+
+❌ Non puoi fare: bg-[var(--nome)] → Tailwind non lo riconosce
+✅ Puoi però usare: style={{ backgroundColor: 'hsl(var(--nome))' }}
+🎯 Le utility Tailwind vanno sempre definite in tailwind.config.js per funzionare.
+
+---
+
 
 
