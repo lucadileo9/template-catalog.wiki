@@ -52,7 +52,7 @@ Di seguito trovi un elenco delle principali sezioni della documentazione. Clicca
 
 5. [Gestione dei Colori e Stili](Gestione-dei-Colori-e-Stili)
    - Variabili CSS dinamiche e integrazione con Tailwind CSS.
-   - Ruolo del file `GlobalStyle.tsx`.
+   - Ruolo del file della classe per ogni template.
 
 6. [Gestione Font](Gestione-Font)
    - Come applicare un font ad un singolo template
@@ -75,8 +75,8 @@ Di seguito trovi un elenco delle principali sezioni della documentazione. Clicca
    - Linee guida per l'uso degli alias.
 
 11. [Conclusione](Conclusione)
-    - Riassunto delle scelte architetturali.
-    - Suggerimenti per futuri sviluppi.
+   - Riassunto delle scelte architetturali.
+   - Suggerimenti per futuri sviluppi.
 
 ---
 
