@@ -54,23 +54,27 @@ Di seguito trovi un elenco delle principali sezioni della documentazione. Clicca
    - Variabili CSS dinamiche e integrazione con Tailwind CSS.
    - Ruolo del file `GlobalStyle.tsx`.
 
-6. [Risorse Statiche](Risorse-Statiche)
+6. [Gestione Font](Gestione-Font)
+   - Come applicare un font ad un singolo template
+   - Come applicare più font ad un singolo template
+
+7. [Risorse Statiche](Risorse-Statiche)
    - Organizzazione delle risorse statiche nella cartella `public/`.
    - Accesso alle risorse tramite percorsi assoluti.
 
-7. [Componenti](Componenti)
+8. [Componenti](Componenti)
    - Architettura dei componenti (Atomi, Molecole, Organismi).
    - Componenti globali vs. locali.
 
-8. [Che cos'è ShadCN?](Che-cos'è-ShadCN)
+9. [Che cos'è ShadCN?](Che-cos'è-ShadCN)
    - Breve spiegazione di cosa sia ShadCN.
    - Breve spiegazione del perché abbiamo deciso di usarlo.
 
-9. [Path Alias](Path-Alias)
+10. [Path Alias](Path-Alias)
    - Descrizione degli alias definiti nel progetto.
    - Linee guida per l'uso degli alias.
 
-10. [Conclusione](Conclusione)
+11. [Conclusione](Conclusione)
     - Riassunto delle scelte architetturali.
     - Suggerimenti per futuri sviluppi.
 
