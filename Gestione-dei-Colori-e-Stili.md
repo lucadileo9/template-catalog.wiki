@@ -84,9 +84,8 @@ app/
          └── app/
               └── layout.tsx    ← usa className="template-evento"
          └── styles/
-              └── themes.css    ← definisce --background, --primary, ecc.
+              └── global.css    ← definisce --background, --primary, ecc.
 ```
-Fantastico, parto con le sezioni **5**, **6** e **7**, che sono quelle fondamentali per spiegare **come definire i temi**, **come applicarli ai template** e **come customizzare i componenti ShadCN/UI** in base al tema attivo.
 
 ---
 
