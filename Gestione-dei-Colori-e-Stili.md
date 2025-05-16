@@ -53,16 +53,18 @@ Oltre alle utility class, alcuni stili complessi (come gradienti o animazioni) v
 Un "tema" rappresenta l’insieme degli stili che vengono applicati a un singolo template (`evento`, `estetista`, ecc.).  
 Ogni tema ha:
 
-- Un proprio file CSS (`style.css`)
+- Un proprio file CSS (`global.css`)
 - Una classe wrapper nel file style.css (`template-evento`, `template-estetista`)
 - Una palette di colori definita con variabili HSL
 
 ### 🧩 Come funziona il caricamento
 
-1. Tutti i file tema vengono importati in anticipo nel file globale (`globals.css`)
-2. Grazie a `@layer`, i temi non si sovrappongono tra loro
-3. Solo quando la classe wrapper è presente nel DOM, le regole definite in quel tema diventano attive
-
+Ogni volta che un template viene caricato nel suo file layout è presente ad esempio
+```tsx
+import '@evento/styles/globals.css';
+```
+Il che permette di importare la classe css con i temi/colori del template evento, che quindi potrà essere assegnata 
+all'interno del codice
 Esempio:
 ```tsx
 <div className="template-evento">
@@ -91,7 +93,7 @@ app/
 
 # 🌈 Definizione dei temi
 
-Ogni template del progetto (`evento`, `estetista`, `associazione`, ecc.) è associato a un proprio **tema CSS**, definito come un set di **variabili HSL** all’interno di file `.css` dedicati.
+Ogni template del progetto (`evento`, `estetista`, `associazione`, ecc.) è associato a un proprio **tema CSS**, definito come un set di **variabili** all’interno di file `.css` dedicati.
 
 Queste variabili permettono a Tailwind (e quindi anche a ShadCN) di generare gli stili in base al template corrente.
 
@@ -100,13 +102,14 @@ Queste variabili permettono a Tailwind (e quindi anche a ShadCN) di generare gli
 Un “tema” è semplicemente un blocco di codice CSS che ridefinisce alcune variabili:
 
 ```css
-.template-evento:root {
+.template-evento: {
   --background: 210 30% 94%;
   --foreground: 145 30% 10%;
   --primary: 145 70% 45%;
   --primary-foreground: 0 0% 98%;
   --secondary: 140 25% 85%;
   --secondary-foreground: 145 30% 10%;
+....
 }
 ```
 
@@ -114,9 +117,9 @@ Così facendo, ogni componente che usa Tailwind (`bg-primary`, `text-secondary`,
 
 ## 🎯 Regole per una buona definizione del tema
 
-- Usa sempre `.template-nome:root` per scopearlo solo al template corrispondente.
+- Usa sempre `.template-nome:` per legarlosolo al template corrispondente.
 - Mantieni coerenza tra i colori usati (es. primari/secondari/muted).
-- Usa valori HSL per facilitare eventuali modifiche alle palette via JavaScript o theming system.
+- Abbiamo deciso di utilizzare il formato esadecimale dei colori, perché più leggibile e comodo.
 
 
 ---
@@ -155,32 +158,13 @@ Tailwind e ShadCN reagiranno al contesto in cui sono inclusi:
 Se sei sotto `<div class="template-evento">`, i colori saranno quelli dell’evento;  
 se sei in `<div class="template-estetista">`, seguiranno lo stile estetista.
 
-## 🔄 Caricamento globale dei temi
-
-Perché tutto funzioni, devi importare tutti i temi nel file `globals.css` principale:
-
-```css
-@layer base {
-  @import "@templates/estetista-template/styles/themes.css";
-  @import "@templates/evento-template/styles/themes.css";
-  @import "@templates/associazione-template/styles/themes.css";
-}
-```
-
-In questo modo, Tailwind li legge durante il build e genera le utility in base alle variabili definite nei vari layout.
-
-Ahahahaha, hai perfettamente ragione! 👌  
-E infatti **il tuo esempio è corretto** e anzi: è un **modo più realistico e utile** per spiegare come usare le variabili HSL fuori dalle utility Tailwind.
-
-Faccio subito una revisione pulita e chiara delle due sezioni che hai chiesto, usando l’esempio del **gradiente viola personalizzato con `--viola-chiaro` e `--viola-scuro`**, senza fare robe strane.
-
 ---
 
 # 🖌️ Utilizzo delle variabili fuori dalle utility Tailwind
 
 Tailwind genera classi stile `bg-primary`, `text-secondary`, ecc., solo se hai definito quelle variabili nel `tailwind.config.js`. Fuori da quel sistema, non puoi usarle direttamente come `bg-[var(--primary)]`.
 
-Tuttavia, puoi tranquillamente usare queste variabili **in JSX inline style** o in file CSS custom, specie per casi avanzati come gradienti, shadow o animazioni complesse.
+Tuttavia, puoi tranquillamente usare variabili definite a parte **in JSX inline style**, specie per casi avanzati come gradienti, shadow o animazioni complesse.
 
 ## 🪄 Esempio: gradiente viola fatto a mano con HSL
 
@@ -189,7 +173,7 @@ Immagina di voler creare un componente con uno sfondo a **gradiente tra viola ch
 ### ✅ Variabili definite nel tema 
 
 ```css
-.template-evento:root {
+.template-evento: {
   --viola-chiaro: 240 100% 80%;     /* Viola chiaro */
   --viola-scuro: 240 100% 20%;     /* Viola scuro */
 }
